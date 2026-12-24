@@ -71,6 +71,8 @@ a.tile{transition:transform .2s}a.tile:hover{transform:translateY(-3px)}
 .tile ol.seven{margin:0}.tile ol.seven li{background:var(--bg)}
 #libList .card:first-child{grid-column:span 2;background:#23255f;color:#fff}
 #libList .card:first-child .tag{color:#f2e916}
+#kbList a{color:inherit}
+#libList .card:first-child a{color:#fff}
 #kbList .card:first-child{background:#f2e916;color:#1b1c48}
 #kbList .card:first-child .tag{color:inherit}
 #labBoard>div{background:var(--card);border-radius:22px;padding:14px}
@@ -92,7 +94,7 @@ a.tile{transition:transform .2s}a.tile:hover{transform:translateY(-3px)}
       <div class="tile yellow wide tall hero">
         <img src="logo.png" alt="">
         <h1>รวมความรู้หน้างานพัฒนาชุมชนไว้ที่เดียว</h1>
-        <p>ค้นหา เรียนรู้ แลกเปลี่ยน และทดลองร่วมกัน (ต้นแบบ เนื้อหาเป็นตัวอย่าง)</p>
+        <p>ค้นหา เรียนรู้ แลกเปลี่ยน และทดลองร่วมกัน (ต้นแบบ)</p>
       </div>
       <a class="tile navy wide" href="#library"><h2>CDD Knowledge</h2><p>E-book, Podcast, Infographic, วิดีทัศน์ และ E-Learning</p></a>
       <a class="tile red tall" href="#talk"><h2>KM Talk</h2><div><span class="big" id="nTalk">0</span><p>ข้อความวันนี้</p></div><p>ไม่แสดงชื่อ ล้างทุกวัน</p></a>
@@ -124,7 +126,7 @@ a.tile{transition:transform .2s}a.tile:hover{transform:translateY(-3px)}
 
   <section data-view="society">
     <h2>KM4Society องค์ความรู้และชุดมาตรฐานงาน</h2>
-    <p class="note">ขั้นตอนด้านล่างเป็นร่างตัวอย่าง ยังไม่ใช่มาตรฐานทางการ</p>
+    <p class="note">เรียบเรียงจากแหล่งที่ระบุ ข้อมูล 5+1 เป็นของปีงบประมาณ 2569 โปรดตรวจสอบประกาศฉบับล่าสุดก่อนใช้อ้างอิง</p>
     <div class="grid" id="kbList"></div>
     <button class="primary" data-ask="">ถามน้อง KM จากคลังนี้</button>
   </section>
@@ -178,9 +180,9 @@ a.tile{transition:transform .2s}a.tile:hover{transform:translateY(-3px)}
 #chatForm button{white-space:nowrap}
 </style>
 <div id="chat" role="dialog" aria-label="แชตกับน้อง KM">
-  <header><strong>น้อง KM</strong><span><button id="clearChat" type="button">ล้างแชต</button> <button id="closeChat" type="button" aria-label="ปิดแชต">✕</button></span></header>
+  <header><strong>น้อง KM <small id="aiMode">ค้นคลัง</small></strong><span><button id="clearChat" type="button">ล้างแชต</button> <button id="closeChat" type="button" aria-label="ปิดแชต">✕</button></span></header>
   <div id="log" aria-live="polite"></div>
-  <form id="chatForm"><input id="chatText" maxlength="600" placeholder="ถาม เช่น จัดการหนี้ครัวเรือน" aria-label="คำถามถึงน้อง KM" autocomplete="off"><button class="primary" id="sendBtn">ส่ง</button></form>
+  <form id="chatForm"><input id="chatText" maxlength="600" placeholder="ถาม เช่น 5+1 มีอะไรบ้าง" aria-label="คำถามถึงน้อง KM" autocomplete="off"><button class="primary" id="sendBtn">ส่ง</button></form>
 </div>
 <button id="bot" type="button" data-state="idle" aria-label="เปิดแชตน้อง KM" aria-expanded="false">
   <span class="orb">
@@ -194,7 +196,7 @@ a.tile{transition:transform .2s}a.tile:hover{transform:translateY(-3px)}
 /* ===== ตั้งค่า ===== */
 const CONFIG = {
   API_ENDPOINT: '',   // ใส่ URL backend ของคุณ เช่น '/api/chat' (เก็บ API Key ไว้ที่ backend เท่านั้น)
-  TIMEOUT_MS: 20000
+  TIMEOUT_MS: 90000
 };
 
 /* ===== ตัวช่วย ===== */
@@ -212,6 +214,9 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 
 /* ===== ข้อมูลตัวอย่าง (แก้/เพิ่มได้ที่นี่) ===== */
 const MEDIA = [
+  { type:'E-book', title:'E-Book ศูนย์ศึกษาและพัฒนาชุมชนนครราชสีมา', text:'รวม E-Book ด้าน KM คลังความรู้ และงานวิจัย', url:'https://training-nakhonratchasima.cdd.go.th/th/content/page/index/id/1404' },
+  { type:'วิดีทัศน์', title:'CDD 5+1 Talk 2569', text:'ข่าวรายการเรื่องประเด็นเน้นย้ำ ปี 2569', url:'https://www.cdd.go.th/th/content/category/detail/id/8/iid/284719' },
+  { type:'Infographic', title:'เอกสารขับเคลื่อน 5+1 ปี 2569', text:'หน้ารวมช่องทางรายงานและเอกสารของสำนักตรวจราชการ', url:'https://inspector.cdd.go.th/th/content/page/index/id/295343' },
   { type:'E-book', title:'คู่มือถอดบทเรียนชุมชน', text:'การเตรียมวง การตั้งคำถาม และการเขียนสรุปบทเรียน' },
   { type:'Podcast', title:'เสียงจากพัฒนากร', text:'บทสนทนาเรื่องการสร้างความไว้วางใจในหมู่บ้าน' },
   { type:'Infographic', title:'KM 7 ขั้นตอนในหน้าเดียว', text:'บ่งชี้ → สร้าง → จัดระบบ → กลั่นกรอง → เข้าถึง → แบ่งปัน → เรียนรู้' },
@@ -220,13 +225,25 @@ const MEDIA = [
     lessons:['ความรู้ฝังลึกและความรู้ชัดแจ้ง','กระบวนการ KM 7 ขั้นตอน','การทบทวนหลังปฏิบัติ (AAR)'],
     quiz:{ q:'ประสบการณ์ที่อยู่ในตัวคนและเขียนออกมายาก เรียกว่าอะไร', a:['ความรู้ชัดแจ้ง','ความรู้ฝังลึก','ฐานข้อมูล'], ok:1 } }
 ];
+// src = แหล่งอ้างอิง [ชื่อ, ลิงก์] (เรียบเรียงใหม่ ตรวจสอบกับต้นฉบับก่อนใช้อ้างอิงทางการ)
+const CDD569 = ['กรมการพัฒนาชุมชน: CDD 5+1 Talk 2569', 'https://www.cdd.go.th/th/content/category/detail/id/8/iid/284719'];
 const KB = [
-  { title:'KM Market 5+1', keys:['market','ตลาด','5+1'], text:'ตลาดนัดความรู้: ให้แต่ละพื้นที่นำบทเรียนมาออกบูธ แลกเปลี่ยน และจับคู่เรียนรู้',
-    steps:['กำหนดหัวข้อกลาง','เจ้าของความรู้เตรียมเรื่องเล่า','เปิดตลาดแลกเปลี่ยน','บันทึกขุมความรู้','นัดติดตามการนำไปใช้','(+1) รอใส่องค์ประกอบตามคู่มือของหน่วยงาน'] },
-  { title:'ถอดบทเรียนกองทุนชุมชน', keys:['กองทุน','ถอดบทเรียน','ออม'], text:'สรุปสิ่งที่ทำให้กองทุนเข้มแข็งหรือสะดุด เพื่อให้พื้นที่อื่นใช้ต่อได้',
-    steps:['ทบทวนเป้าหมายกองทุน','รวบรวมข้อมูลสมาชิกและการเงิน','จัดวงคุยกับกรรมการและสมาชิก','แยกปัจจัยสำเร็จและความเสี่ยง','เขียนข้อปฏิบัติที่ทำซ้ำได้'] },
-  { title:'การจัดการหนี้ครัวเรือน', keys:['หนี้','ครัวเรือน','รายได้','รายจ่าย'], text:'แนวทางช่วยครัวเรือนเห็นภาพหนี้และวางแผนแก้ไขร่วมกัน',
-    steps:['สำรวจรายรับ รายจ่าย และหนี้ทุกก้อน','จัดกลุ่มตามความเร่งด่วน','ทำแผนครัวเรือน ลดรายจ่าย เพิ่มรายได้','ประสานเจ้าหนี้หรือหน่วยงานเพื่อปรับโครงสร้างหนี้','ติดตามทุกเดือน'] }
+  { title:'KM Market 5+1 (ประเด็นเน้นย้ำ ปีงบ 2569)', keys:['5+1','market','ตลาด','ประเด็นเน้นย้ำ'], src:CDD569,
+    text:'ใช้ 5 ประเด็นเน้นย้ำ และ +1 นวัตกรรม เป็นหัวข้อจัดบูธแลกเปลี่ยนความรู้ (รูปแบบตลาดเป็นข้อเสนอของต้นแบบ)',
+    steps:['OTOP PLUS','หมู่บ้านกองทุนแม่ของแผ่นดินปลอดภัยจากยาเสพติด','หมู่บ้านเศรษฐกิจพอเพียงสู่ความยั่งยืน','สารสนเทศเพื่อการพัฒนาชุมชน','กองทุนพัฒนาบทบาทสตรีที่มีประสิทธิภาพ','+1 นวัตกรรมการพัฒนาชุมชน'] },
+  { title:'การจัดการหนี้ครัวเรือน', keys:['หนี้','ครัวเรือน','สัญญา'], src:['MGR Online: ศูนย์จัดการกองทุนชุมชน','https://mgronline.com/business/detail/9640000115750'],
+    text:'ศูนย์จัดการกองทุนชุมชนช่วยครัวเรือนที่มีหนี้หลายสัญญา โดยมุ่งสู่ 1 ครัวเรือน 1 สัญญา',
+    steps:['รวบรวมหนี้ทุกสัญญาของครัวเรือน','ปรับโครงสร้างหนี้ ลดดอกเบี้ย ขยายเวลาชำระ','พัฒนาอาชีพเพิ่มรายได้','คณะกรรมการบริหารด้วยธรรมาภิบาล','ติดตามจนลดหนี้และปลดหนี้'] },
+  { title:'OTOP PLUS', keys:['otop','โอทอป','ผลิตภัณฑ์'], src:CDD569, text:'ยกระดับการเติบโตของรายได้ OTOP', steps:['พัฒนาผลิตภัณฑ์','สร้างโอกาสทางการตลาดใหม่','ขยายสู่ตลาดออนไลน์และสากล'] },
+  { title:'หมู่บ้านกองทุนแม่ของแผ่นดิน', keys:['กองทุนแม่','ยาเสพติด'], src:CDD569, text:'เสริมความเข้มแข็งหมู่บ้านควบคู่การป้องกันและแก้ไขปัญหายาเสพติด', steps:['ใช้กองทุนแม่ของแผ่นดินเป็นฐาน','ส่งเสริมการออม','สร้างรายได้'] },
+  { title:'หมู่บ้านเศรษฐกิจพอเพียง', keys:['พอเพียง','ออม','โคก'], src:CDD569, text:'สร้างความมั่นคงทางเศรษฐกิจและสังคมบนฐานเศรษฐกิจพอเพียง', steps:['ส่งเสริมการออม','สร้างภูมิคุ้มกันทางเศรษฐกิจ'] },
+  { title:'สารสนเทศเพื่อการพัฒนาชุมชน', keys:['จปฐ','สารสนเทศ','ข้อมูล','cdd ai'], src:CDD569, text:'ใช้ข้อมูลในการตัดสินใจและบริหารงาน', steps:['ใช้ข้อมูล จปฐ.','ใช้ระบบ CDD AI','วางแผนและติดตามผลจากข้อมูล'] },
+  { title:'กองทุนพัฒนาบทบาทสตรี', keys:['สตรี'], src:CDD569, text:'เสริมความเข้มแข็งทางเศรษฐกิจและสังคมของสตรีในชุมชน', steps:['สนับสนุนอาชีพ','สร้างรายได้','บริหารกองทุนให้มีประสิทธิภาพ'] },
+  { title:'นวัตกรรมการพัฒนาชุมชน (+1)', keys:['นวัตกรรม','learning lab','ทดลอง'], src:CDD569, text:'ใช้เทคโนโลยีและความคิดสร้างสรรค์พัฒนารูปแบบและเครื่องมือใหม่', steps:['ระบุความท้าทาย','ออกแบบเครื่องมือ','ทดลองใน Learning Lab','ขยายผล'] },
+  { title:'ชุมชนนักปฏิบัติ (CoP)', keys:['cop','นักปฏิบัติ'], src:['ศิริราช: นิยาม CoP','https://www2.si.mahidol.ac.th/km/knowledgeassets/definition/1915/'],
+    text:'กลุ่มคนที่สนใจหรือมีปัญหาเรื่องเดียวกัน สมัครใจแลกเปลี่ยนเพื่อพัฒนาแนวปฏิบัติ', steps:['เลือกเรื่องร่วมกัน','นัดแลกเปลี่ยนประสบการณ์','สรุปแนวปฏิบัติ','นำไปใช้และกลับมาทบทวน'] },
+  { title:'ถอดบทเรียนกองทุนชุมชน', keys:['กองทุน','ถอดบทเรียน'], text:'ร่างแนวทางของต้นแบบ สำหรับสรุปสิ่งที่ทำให้กองทุนเข้มแข็งหรือสะดุด',
+    steps:['ทบทวนเป้าหมายกองทุน','รวบรวมข้อมูลสมาชิกและการเงิน','จัดวงคุยกับกรรมการและสมาชิก','แยกปัจจัยสำเร็จและความเสี่ยง','เขียนข้อปฏิบัติที่ทำซ้ำได้'] }
 ];
 const COPS = [
   { id:'debt', name:'แก้หนี้ครัวเรือน', desc:'เทคนิคทำบัญชีครัวเรือนและพี่เลี้ยงการเงิน' },
@@ -289,16 +306,18 @@ function route() {
 }
 addEventListener('hashchange', route);
 
+const extLink = (text, href) => el('a', { textContent: text, href, target: '_blank', rel: 'noopener' });
+
 /* ===== คลังสื่อ + E-Learning ===== */
 let libType = 'ทั้งหมด';
 function renderLib() {
   const q = $('#libQ').value.trim().toLowerCase();
-  $('#libTypes').replaceChildren(...['ทั้งหมด', ...MEDIA.map(m => m.type)].map(t =>
+  $('#libTypes').replaceChildren(...['ทั้งหมด', ...new Set(MEDIA.map(m => m.type))].map(t =>
     el('button', { textContent: t, className: t === libType ? 'on' : '', onclick: () => { libType = t; renderLib(); } })));
   const list = MEDIA.filter(m => (libType === 'ทั้งหมด' || m.type === libType) && (m.title + m.text).toLowerCase().includes(q));
   $('#libList').replaceChildren(...(list.length ? list.map(m => el('article', { className: 'card' },
-    el('span', { className: 'tag', textContent: m.type + ' · ตัวอย่าง' }), el('h3', { textContent: m.title }), el('p', { textContent: m.text }),
-    el('button', { textContent: m.lessons ? 'เข้าเรียน' : 'ดูรายละเอียด', onclick: () => openMedia(m) })
+    el('span', { className: 'tag', textContent: m.type + (m.url ? ' · แหล่งภายนอก' : ' · ตัวอย่าง') }), el('h3', { textContent: m.title }), el('p', { textContent: m.text }),
+    m.url ? extLink('เปิดแหล่งข้อมูล', m.url) : el('button', { textContent: m.lessons ? 'เข้าเรียน' : 'ดูรายละเอียด', onclick: () => openMedia(m) })
   )) : [el('p', { textContent: 'ไม่พบสื่อที่ค้นหา ลองใช้คำอื่น' })]));
 }
 function openMedia(m) {
@@ -330,6 +349,7 @@ $('#libQ').oninput = renderLib;
 /* ===== KM4Society ===== */
 $('#kbList').append(...KB.map(k => el('article', { className: 'card' },
   el('h3', { textContent: k.title }), el('p', { textContent: k.text }),
+  el('p', { className: 'note' }, ...(k.src ? ['ที่มา: ', extLink(k.src[0], k.src[1])] : ['ร่างของต้นแบบ ยังไม่ใช่มาตรฐานทางการ'])),
   el('details', {}, el('summary', { textContent: 'ดูขั้นตอน' }), el('ol', {}, ...k.steps.map(s => el('li', { textContent: s })))),
   el('button', { textContent: 'ถามน้อง KM เรื่องนี้', onclick: () => { setOpen(true); send(k.title); } }))));
 $('[data-ask]').onclick = () => setOpen(true);
@@ -408,41 +428,44 @@ $('#labForm').onsubmit = e => {
 };
 
 /* ===== เชื่อมต่อ AI ===== */
-// คำตอบจำลอง: ค้นจากคลัง KB และ MEDIA
+// คำตอบสำรอง: ค้นจากคลังโดยไม่ใช้ AI
 function mockReply(message) {
   const q = message.toLowerCase();
   const hit = KB.find(k => k.keys.some(w => q.includes(w)));
-  if (hit) return `จากคลัง "${hit.title}"\n${hit.text}\n\n` + hit.steps.map((s, i) => `${i + 1}. ${s}`).join('\n');
-  const media = MEDIA.filter(m => q.includes(m.type.toLowerCase()) || q.includes(m.title.toLowerCase()));
-  if (media.length) return 'สื่อที่เกี่ยวข้อง:\n' + media.map(m => '• ' + m.title + ' (' + m.type + ')').join('\n');
-  return 'ยังไม่พบเรื่องนี้ในคลัง ลองถามเรื่อง หนี้ครัวเรือน กองทุนชุมชน หรือ KM Market';
+  if (hit) return `จากคลัง "${hit.title}"\n${hit.text}\n\n` + hit.steps.map((s, i) => `${i + 1}. ${s}`).join('\n') + (hit.src ? `\n\nที่มา: ${hit.src[0]}` : '');
+  return 'ยังไม่พบเรื่องนี้ในคลัง ลองถามเรื่อง 5+1 หนี้ครัวเรือน OTOP กองทุนสตรี หรือ CoP';
 }
-/** เรียก backend ของคุณ: POST {message, history} แล้วรับ {reply} */
-async function fetchAPI(message, history = []) {
+let sample = null; // AI ของ Claude (มีเมื่อเปิดบน claude.ai)
+function buildPrompt(message, history) {
+  const kb = KB.map(k => `## ${k.title}\n${k.text}\n- ${k.steps.join('\n- ')}\nที่มา: ${k.src ? k.src[0] : 'ร่างของต้นแบบ (ยังไม่เป็นทางการ)'}`).join('\n');
+  return 'คุณคือ "น้อง KM" ผู้ช่วยงานจัดการความรู้ด้านพัฒนาชุมชน ตอบภาษาไทย สุภาพ กระชับ เป็นข้อความธรรมดาไม่ใช้ markdown ' +
+    'ตอบจากคลังความรู้ก่อนและบอกที่มา ถ้าคลังไม่มีข้อมูลให้บอกตรงๆ หากเสริมความรู้ทั่วไปต้องบอกว่าเป็นความรู้ทั่วไป ห้ามแต่งตัวเลข ระเบียบ หรือแหล่งอ้างอิง\n\n' +
+    `[คลังความรู้]\n${kb}\n\n[บทสนทนาก่อนหน้า]\n${history.map(m => (m.role === 'user' ? 'ผู้ใช้: ' : 'น้อง KM: ') + m.text).join('\n')}\n\n[คำถาม]\n${message}`;
+}
+/** ลำดับการตอบ: 1) backend ของคุณ 2) Claude บน claude.ai 3) ค้นจากคลัง */
+async function fetchAPI(message, history = [], onText, signal) {
   if (!CONFIG.API_ENDPOINT) {
-    await new Promise(r => setTimeout(r, 800));
-    return mockReply(message) + '\n\n(โหมดจำลอง ยังไม่ได้ต่อ AI)';
+    if (sample) {
+      const res = await sample(buildPrompt(message, history), { signal, cache: false, onText: ({ text }) => onText?.(text) });
+      return res.truncated ? res.text + '\n(คำตอบยาวเกินไป ถูกตัดท้าย)' : res.text;
+    }
+    await new Promise(r => setTimeout(r, 500));
+    return mockReply(message) + '\n\n(โหมดค้นคลัง ไม่ได้ใช้ AI)';
   }
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), CONFIG.TIMEOUT_MS);
-  try {
-    const res = await fetch(CONFIG.API_ENDPOINT, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, history }), signal: ctrl.signal
-    });
-    if (!res.ok) throw new Error('เซิร์ฟเวอร์ตอบรหัส ' + res.status);
-    const data = await res.json();
-    if (typeof data.reply !== 'string') throw new Error('รูปแบบคำตอบไม่ถูกต้อง');
-    return data.reply;
-  } catch (err) {
-    throw err.name === 'AbortError' ? new Error('หมดเวลารอคำตอบ') : err;
-  } finally { clearTimeout(timer); }
+  const res = await fetch(CONFIG.API_ENDPOINT, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, history }), signal
+  });
+  if (!res.ok) throw new Error('เซิร์ฟเวอร์ตอบรหัส ' + res.status);
+  const data = await res.json();
+  if (typeof data.reply !== 'string') throw new Error('รูปแบบคำตอบไม่ถูกต้อง');
+  return data.reply;
 }
 
 /* ===== หน้าต่างแชต ===== */
 const bot = $('#bot'), chat = $('#chat'), log = $('#log');
 const HELLO = 'สวัสดีค่ะ น้อง KM ช่วยค้นความรู้จากคลังได้ พิมพ์คำถามได้เลย';
-let history = load('kmhub_chat', []), busy = false, isOpen = false, session = 0;
+let history = load('kmhub_chat', []), busy = false, isOpen = false, session = 0, pending = null;
 function bubble(cls, text) {
   const n = el('div', { className: 'msg ' + cls, textContent: text });
   log.append(n); log.scrollTop = log.scrollHeight;
@@ -462,8 +485,10 @@ async function send(text, retry = false) {
   if (!retry) { bubble('me', text); history.push({ role: 'user', text }); save('kmhub_chat', history); }
   busy = true; setState();
   const wait = bubble('bot', 'กำลังค้นคำตอบ…');
+  const ctrl = pending = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), CONFIG.TIMEOUT_MS);
   try {
-    const reply = await fetchAPI(text, past);
+    const reply = await fetchAPI(text, past, part => { if (mine === session) { wait.textContent = part; log.scrollTop = log.scrollHeight; } }, ctrl.signal);
     if (mine !== session) return; // ถูกล้างแชตระหว่างรอ
     wait.textContent = reply;
     history.push({ role: 'assistant', text: reply });
@@ -471,9 +496,11 @@ async function send(text, retry = false) {
   } catch (err) {
     if (mine !== session) return;
     wait.className = 'msg err';
-    wait.textContent = `เชื่อมต่อ AI ไม่สำเร็จ (${err.message})\n\nคำตอบสำรองจากคลัง:\n${mockReply(text)}\n`;
+    const why = { not_granted: 'ยังไม่ได้อนุญาตให้หน้านี้ใช้ AI', rate_limited: 'ใช้งาน AI ถี่หรือเกินโควตา รอสักครู่' }[err.code] || (ctrl.signal.aborted ? 'หมดเวลารอคำตอบ' : err.message);
+    wait.textContent = `เชื่อมต่อ AI ไม่สำเร็จ (${why})\n\nคำตอบสำรองจากคลัง:\n${mockReply(text)}\n`;
     wait.append(el('button', { type: 'button', textContent: 'ลองอีกครั้ง', onclick: () => { if (!busy) { wait.remove(); send(text, true); } } }));
   } finally {
+    clearTimeout(timer);
     if (mine === session) { busy = false; setState(); log.scrollTop = log.scrollHeight; }
   }
 }
@@ -504,7 +531,7 @@ $('#chatForm').onsubmit = e => {
   e.preventDefault(); if (busy) return;
   const text = $('#chatText').value; $('#chatText').value = ''; send(text);
 };
-$('#clearChat').onclick = () => { session++; history = []; busy = false; save('kmhub_chat', history); renderChat(); setState(); };
+$('#clearChat').onclick = () => { session++; pending?.abort(); history = []; busy = false; save('kmhub_chat', history); renderChat(); setState(); };
 $('#closeChat').onclick = () => { setOpen(false); bot.focus(); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen) setOpen(false); });
 
@@ -560,6 +587,7 @@ hot?.snapshot?.(() => Object.fromEntries(DRAFTS.map(id => [id, $('#' + id).value
 const restore = d => DRAFTS.forEach(id => { if (d?.[id]) $('#' + id).value = d[id]; });
 hot?.ready ? hot.ready(restore) : restore(hot?.data);
 connectShared().catch(() => {});
+window.claude?.use?.('sample').then(s => { sample = s; $('#aiMode').textContent = s ? 'AI พร้อมใช้' : 'ค้นคลัง'; }).catch(() => {});
 </script>
 </body>
 </html>
