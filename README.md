@@ -1,12 +1,12 @@
 # Digital KM Strategy Hub
 
-ต้นแบบเว็บแอปจัดการความรู้งานพัฒนาชุมชน (เนื้อหาเป็นตัวอย่าง)
+ต้นแบบเว็บแอปจัดการความรู้งานพัฒนาชุมชน คลังความรู้บางส่วนเรียบเรียงจากแหล่งสาธารณะ (ระบุที่มาในหน้าเว็บ) สื่อบางรายการยังเป็นตัวอย่าง
 
 ## ใช้งาน
 เว็บแบบ static ไม่ต้อง build เปิด `index.html` หรือวางทุกไฟล์บนเว็บเซิร์ฟเวอร์
 
 ## ต่อ AI น้อง KM
-ใส่ URL backend ที่ `CONFIG.API_ENDPOINT` ใน `index.html` (POST `{message, history}` ตอบ `{reply}`)
+บน claude.ai น้อง KM ใช้ AI ของ Claude ได้เลย ส่วนการติดตั้งที่อื่น (เช่น GitHub Pages) จะค้นจากคลังเท่านั้น จนกว่าจะใส่ URL backend ที่ `CONFIG.API_ENDPOINT` ใน `index.html` (POST `{message, history}` ตอบ `{reply}`)
 ห้ามใส่ API Key ในไฟล์ฝั่ง client
 
 ## ข้อจำกัด
