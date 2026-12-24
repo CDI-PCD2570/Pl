@@ -71,7 +71,8 @@ a.tile{transition:transform .2s}a.tile:hover{transform:translateY(-3px)}
 .tile ol.seven{margin:0}.tile ol.seven li{background:var(--bg)}
 #libList .card:first-child{grid-column:span 2;background:#23255f;color:#fff}
 #libList .card:first-child .tag{color:#f2e916}
-#kbList a{color:inherit}
+#kbList a,#infoList a{color:inherit}
+#infoList ul{margin:0;padding-left:20px}
 #libList .card:first-child a{color:#fff}
 #kbList .card:first-child{background:#f2e916;color:#1b1c48}
 #kbList .card:first-child .tag{color:inherit}
@@ -104,9 +105,17 @@ a.tile{transition:transform .2s}a.tile:hover{transform:translateY(-3px)}
       <article class="tile"><h3>SECI Model</h3><p>หมุนความรู้ฝังลึกกับความรู้ชัดแจ้ง: แลกเปลี่ยน (S) ถ่ายทอดออกมา (E) ผสานรวม (C) และฝึกจนเป็นของตัวเอง (I)</p></article>
       <article class="tile"><h3>ทบทวนหลังปฏิบัติ (AAR)</h3><p>ตั้งใจให้เกิดอะไร เกิดอะไรจริง ต่างกันเพราะอะไร ครั้งหน้าจะทำอย่างไร</p></article>
       <article class="tile"><h3>เรื่องเล่าเร้าพลัง</h3><p>เจ้าของงานเล่าเหตุการณ์จริง กลุ่มจับ "วิธีที่ทำให้สำเร็จ" แล้วบันทึกไว้</p></article>
+      <a class="tile navy full" href="#about"><h2>ข้อมูลกรมการพัฒนาชุมชน</h2><p>ประวัติ วิสัยทัศน์ พันธกิจ หน้าที่ หน่วยงาน และงานพัฒนา พร้อมแหล่งอ้างอิง</p></a>
       <div class="tile full"><h2>กรอบการจัดการความรู้ 7 ขั้นตอน</h2>
         <ol class="seven"><li>บ่งชี้ความรู้</li><li>สร้างและแสวงหา</li><li>จัดให้เป็นระบบ</li><li>ประมวลและกลั่นกรอง</li><li>เข้าถึงความรู้</li><li>แบ่งปันแลกเปลี่ยน</li><li>เรียนรู้และนำไปใช้</li></ol></div>
     </div>
+  </section>
+
+  <section data-view="about">
+    <h2>ข้อมูลกรมการพัฒนาชุมชน</h2>
+    <p class="note">เรียบเรียงจากแหล่งสาธารณะ ณ ธันวาคม 2569 เป็นต้นแบบ ไม่ใช่เว็บไซต์ทางการ ตรวจสอบกับต้นฉบับก่อนใช้อ้างอิง</p>
+    <div class="row"><input id="infoQ" type="search" placeholder="ค้นหา เช่น วิสัยทัศน์ อธิบดี โคก หนอง นา" aria-label="ค้นหาข้อมูลกรม"></div>
+    <div class="grid" id="infoList"></div>
   </section>
 
   <section data-view="library">
@@ -245,6 +254,29 @@ const KB = [
   { title:'ถอดบทเรียนกองทุนชุมชน', keys:['กองทุน','ถอดบทเรียน'], text:'ร่างแนวทางของต้นแบบ สำหรับสรุปสิ่งที่ทำให้กองทุนเข้มแข็งหรือสะดุด',
     steps:['ทบทวนเป้าหมายกองทุน','รวบรวมข้อมูลสมาชิกและการเงิน','จัดวงคุยกับกรรมการและสมาชิก','แยกปัจจัยสำเร็จและความเสี่ยง','เขียนข้อปฏิบัติที่ทำซ้ำได้'] }
 ];
+/* ===== ข้อมูลกรมการพัฒนาชุมชน (เรียบเรียงจากแหล่งสาธารณะ ณ ธ.ค. 2569) ===== */
+const W = 'https://www.cdd.go.th/th/content/page/index/id/';
+const INFO = [
+  { cat:'องค์กร', title:'ประวัติการก่อตั้ง', keys:['ประวัติ','ก่อตั้ง','สถาปนา'], src:['ไทยโพสต์: 57 ปี พช.','https://www.thaipost.net/main/detail/47009'],
+    text:'กรมการพัฒนาชุมชน สังกัดกระทรวงมหาดไทย ก่อตั้งเมื่อ 1 ตุลาคม 2505', steps:['มีโครงการพัฒนาท้องถิ่นมาก่อนการตั้งกรม','ผู้ปฏิบัติงานในพื้นที่เรียกว่า "พัฒนากร"','ตั้งกรมตาม พ.ร.บ.ปรับปรุงกระทรวง ทบวง กรม ฉบับที่ 10'] },
+  { cat:'ทิศทาง', title:'วิสัยทัศน์ 2566–2570', keys:['วิสัยทัศน์'], src:['ศพช.อุบลราชธานี','https://training-ubon.cdd.go.th/th/content/page/index/id/18'],
+    text:'เศรษฐกิจฐานรากมั่นคง ชุมชนเข้มแข็งอย่างยั่งยืน ด้วยหลักปรัชญาของเศรษฐกิจพอเพียง', steps:[] },
+  { cat:'ทิศทาง', title:'พันธกิจ 4 ด้าน', keys:['พันธกิจ','ยุทธศาสตร์','แผนปฏิบัติ'], src:['กรมการพัฒนาชุมชน: วิสัยทัศน์ พันธกิจ',W+'18'],
+    text:'กรอบแผนปฏิบัติราชการระยะ 5 ปี (2566–2570)', steps:['สร้างชุมชนที่จัดการและพึ่งตนเองได้','ยกระดับเศรษฐกิจฐานราก','สร้างเครือข่ายความร่วมมือในและต่างประเทศ','พัฒนาองค์กรให้ทันสมัยและมีธรรมาภิบาล'] },
+  { cat:'องค์กร', title:'อำนาจหน้าที่สำคัญ', keys:['อำนาจหน้าที่','หน้าที่','กฎกระทรวง'], src:['กฎกระทรวงแบ่งส่วนราชการ พ.ศ. 2552','https://infocenter.oic.go.th/FILEWEB/CABINFOCENTER11/DRAWER024/GENERAL/DATA0000/00000107.PDF'],
+    text:'ตัวอย่างหน้าที่ตามกฎกระทรวง (คัดมาบางข้อ)', steps:['กำหนดนโยบายและยุทธศาสตร์การพัฒนาชุมชนระดับชาติ','จัดทำระบบมาตรฐานการพัฒนาชุมชน','ส่งเสริมการเรียนรู้ การจัดการความรู้ อาชีพ การออม และเงินทุนชุมชน','พัฒนาระบบสารสนเทศชุมชน'] },
+  { cat:'องค์กร', title:'หน่วยงานภายใน', keys:['หน่วยงาน','โครงสร้าง','กอง','สำนัก'], src:['กรมการพัฒนาชุมชน: ผู้บริหาร',W+'17'],
+    text:'หน่วยงานส่วนกลาง (โครงสร้างอาจปรับตามคำสั่งล่าสุด)', steps:['สถาบันการพัฒนาชุมชน','ศูนย์สารสนเทศเพื่อการพัฒนาชุมชน','สำนักเสริมสร้างความเข้มแข็งชุมชน','สำนักส่งเสริมภูมิปัญญาท้องถิ่นและวิสาหกิจชุมชน','สำนักพัฒนาทุนและองค์กรการเงินชุมชน','สำนักงานกองทุนพัฒนาบทบาทสตรี','สำนักงานผู้ตรวจราชการกรม','กองแผนงาน กองคลัง กองการเจ้าหน้าที่ กองนิติการ'] },
+  { cat:'องค์กร', title:'ผู้บริหารและที่ตั้ง', keys:['อธิบดี','ผู้บริหาร','ที่อยู่','ที่ตั้ง','ติดต่อ'], src:['กรมการพัฒนาชุมชน: ข่าว 4 ธ.ค. 2569','https://www.cdd.go.th/th/content/category/detail/id/8/iid/449311'],
+    text:'อธิบดี: นายสยาม ศิริมงคล (ตามข่าว ธ.ค. 2569)', steps:['สำนักงานใหญ่: ชั้น 5 อาคารรัฐประศาสนภักดี (อาคารบี) ศูนย์ราชการฯ ถนนแจ้งวัฒนะ หลักสี่ กรุงเทพฯ 10210 (ที่มา: วิกิพีเดีย)','เว็บไซต์: www.cdd.go.th','ระดับพื้นที่: สำนักงานพัฒนาชุมชนจังหวัดและอำเภอ'] },
+  { cat:'งานพัฒนา', title:'โคก หนอง นา โมเดล', keys:['โคก','หนอง','ทฤษฎีใหม่'], src:['ข่าวสด: พช. กับโคก หนอง นา','https://www.khaosod.co.th/pr-news/news_7432664'],
+    text:'ประยุกต์ทฤษฎีใหม่และการออกแบบตามภูมิสังคม เพื่อการพึ่งตนเองและรองรับภัยพิบัติ', steps:['ทำงานร่วมกับภาคีเครือข่าย','พัฒนาพื้นที่ต้นแบบในครัวเรือนและชุมชน','สร้างงานและรายได้'] },
+  { cat:'งานพัฒนา', title:'อาสาพัฒนาชุมชน (อช.)', keys:['อาสา','อช.'], src:['ไทยโพสต์: 52 ปี ผู้นำ อช.','https://www.thaipost.net/main/detail/91230'],
+    text:'อช. และผู้นำ อช. ปฏิบัติงานร่วมกับชุมชนในระดับหมู่บ้านและตำบลทั่วประเทศ', steps:[] },
+  { cat:'งานพัฒนา', title:'ข้อมูล จปฐ. และ กชช. 2ค', keys:['จปฐ','กชช'], src:null,
+    text:'จปฐ. คือข้อมูลความจำเป็นพื้นฐานระดับครัวเรือน ส่วน กชช. 2ค คือข้อมูลพื้นฐานระดับหมู่บ้าน ใช้วิเคราะห์ปัญหาและวางแผน (สรุปทั่วไป ยังไม่ได้อ้างอิงเอกสาร)', steps:['จัดเก็บ','ตรวจสอบและประมวลผล','ใช้จัดทำแผนและติดตามผล'] }
+];
+
 const COPS = [
   { id:'debt', name:'แก้หนี้ครัวเรือน', desc:'เทคนิคทำบัญชีครัวเรือนและพี่เลี้ยงการเงิน' },
   { id:'otop', name:'OTOP และการตลาด', desc:'พัฒนาผลิตภัณฑ์และช่องทางขาย' },
@@ -296,7 +328,7 @@ function alertBox(text) { $('#dlgBody').replaceChildren(el('p', { textContent: t
 const tryWrite = p => p.catch(() => alertBox('บันทึกไม่สำเร็จ ตรวจสิทธิ์การแก้ไขหรือการเชื่อมต่อ แล้วลองอีกครั้ง'));
 
 /* ===== นำทาง ===== */
-const VIEWS = [['home','หน้าแรก'],['library','CDD Knowledge'],['talk','KM Talk'],['society','KM4Society'],['cop','CoP'],['lab','Learning Lab']];
+const VIEWS = [['home','หน้าแรก'],['about','ข้อมูลกรมฯ'],['library','CDD Knowledge'],['talk','KM Talk'],['society','KM4Society'],['cop','CoP'],['lab','Learning Lab']];
 $('#nav').append(...VIEWS.map(([id, name]) => el('a', { href: '#' + id, textContent: name })));
 function route() {
   const id = VIEWS.some(v => '#' + v[0] === location.hash) ? location.hash.slice(1) : 'home';
@@ -345,6 +377,18 @@ function openMedia(m) {
   $('#dlg').showModal();
 }
 $('#libQ').oninput = renderLib;
+
+/* ===== ข้อมูลกรมฯ ===== */
+function renderInfo() {
+  const q = $('#infoQ').value.trim().toLowerCase();
+  const list = INFO.filter(i => [i.cat, i.title, i.text, ...i.steps, ...i.keys].join(' ').toLowerCase().includes(q));
+  $('#infoList').replaceChildren(...(list.length ? list.map(i => el('article', { className: 'card' },
+    el('span', { className: 'tag', textContent: i.cat }), el('h3', { textContent: i.title }), el('p', { textContent: i.text }),
+    ...(i.steps.length ? [el('ul', {}, ...i.steps.map(s => el('li', { textContent: s })))] : []),
+    el('p', { className: 'note' }, ...(i.src ? ['ที่มา: ', extLink(i.src[0], i.src[1])] : ['ยังไม่มีแหล่งอ้างอิง']))
+  )) : [el('p', { textContent: 'ไม่พบข้อมูลนี้ ลองใช้คำอื่น หรือถามน้อง KM' })]));
+}
+$('#infoQ').oninput = renderInfo;
 
 /* ===== KM4Society ===== */
 $('#kbList').append(...KB.map(k => el('article', { className: 'card' },
@@ -431,13 +475,13 @@ $('#labForm').onsubmit = e => {
 // คำตอบสำรอง: ค้นจากคลังโดยไม่ใช้ AI
 function mockReply(message) {
   const q = message.toLowerCase();
-  const hit = KB.find(k => k.keys.some(w => q.includes(w)));
+  const hit = [...KB, ...INFO].find(k => k.keys.some(w => q.includes(w)));
   if (hit) return `จากคลัง "${hit.title}"\n${hit.text}\n\n` + hit.steps.map((s, i) => `${i + 1}. ${s}`).join('\n') + (hit.src ? `\n\nที่มา: ${hit.src[0]}` : '');
   return 'ยังไม่พบเรื่องนี้ในคลัง ลองถามเรื่อง 5+1 หนี้ครัวเรือน OTOP กองทุนสตรี หรือ CoP';
 }
 let sample = null; // AI ของ Claude (มีเมื่อเปิดบน claude.ai)
 function buildPrompt(message, history) {
-  const kb = KB.map(k => `## ${k.title}\n${k.text}\n- ${k.steps.join('\n- ')}\nที่มา: ${k.src ? k.src[0] : 'ร่างของต้นแบบ (ยังไม่เป็นทางการ)'}`).join('\n');
+  const kb = [...KB, ...INFO].map(k => `## ${k.title}\n${k.text}\n- ${k.steps.join('\n- ')}\nที่มา: ${k.src ? k.src[0] : 'ร่างของต้นแบบ (ยังไม่เป็นทางการ)'}`).join('\n');
   return 'คุณคือ "น้อง KM" ผู้ช่วยงานจัดการความรู้ด้านพัฒนาชุมชน ตอบภาษาไทย สุภาพ กระชับ เป็นข้อความธรรมดาไม่ใช้ markdown ' +
     'ตอบจากคลังความรู้ก่อนและบอกที่มา ถ้าคลังไม่มีข้อมูลให้บอกตรงๆ หากเสริมความรู้ทั่วไปต้องบอกว่าเป็นความรู้ทั่วไป ห้ามแต่งตัวเลข ระเบียบ หรือแหล่งอ้างอิง\n\n' +
     `[คลังความรู้]\n${kb}\n\n[บทสนทนาก่อนหน้า]\n${history.map(m => (m.role === 'user' ? 'ผู้ใช้: ' : 'น้อง KM: ') + m.text).join('\n')}\n\n[คำถาม]\n${message}`;
@@ -576,7 +620,7 @@ window.visualViewport?.addEventListener('resize', placeChat);
 store.watch('talk', renderTalk);
 store.watch('cop', renderCop);
 store.watch('lab', renderLab);
-purgeOld(); setMode(); renderLib(); renderChat(); route();
+purgeOld(); setMode(); renderLib(); renderInfo(); renderChat(); route();
 const pos = load('kmhub_pos', null); if (pos) moveBot(...pos);
 setInterval(() => { purgeOld(); renderTalk(); }, 60000); // ตรวจข้ามวัน
 
